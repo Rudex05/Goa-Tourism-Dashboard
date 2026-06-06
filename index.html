@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Goa Tourism Analytics Dashboard</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌴</text></svg>"/>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="header-brand">
+      <div class="brand-icon">🌴</div>
+      <div>
+        <div class="brand-name">Goa Tourism Analytics</div>
+        <span class="brand-sub">Power BI Style Dashboard · 2015–2023</span>
+      </div>
+    </div>
+    <div class="header-meta">
+      <strong>Goa Tourism Development Corporation</strong>
+      Data Source: GTDC · Ministry of Tourism · GOI
+    </div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav>
+  <button class="nav-tab active" data-tab="overview">📊 Overview</button>
+  <button class="nav-tab" data-tab="monthly">📅 Monthly Trends</button>
+  <button class="nav-tab" data-tab="demographics">👥 Demographics</button>
+  <button class="nav-tab" data-tab="destinations">🏖️ Destinations & Revenue</button>
+</nav>
+
+<main>
+
+  <!-- ── OVERVIEW PANEL ── -->
+  <div id="panel-overview" class="panel active">
+
+    <div class="kpi-grid">
+      <div class="kpi-card" data-icon="🧳">
+        <div class="kpi-accent" style="background:#0077b6"></div>
+        <div class="kpi-label">Total Tourists 2023</div>
+        <div class="kpi-value" id="kpi-total" style="color:#0077b6">—</div>
+        <div class="kpi-sub">↑ 16.7% from 2022</div>
+      </div>
+      <div class="kpi-card" data-icon="🇮🇳">
+        <div class="kpi-accent" style="background:#f7b731"></div>
+        <div class="kpi-label">Domestic Tourists</div>
+        <div class="kpi-value" id="kpi-dom" style="color:#b8860b">—</div>
+        <div class="kpi-sub">85.1% of total footfall</div>
+      </div>
+      <div class="kpi-card" data-icon="✈️">
+        <div class="kpi-accent" style="background:#f4845f"></div>
+        <div class="kpi-label">Foreign Tourists</div>
+        <div class="kpi-value" id="kpi-for" style="color:#f4845f">—</div>
+        <div class="kpi-sub">Top source: United Kingdom</div>
+      </div>
+      <div class="kpi-card" data-icon="💰">
+        <div class="kpi-accent" style="background:#2d6a4f"></div>
+        <div class="kpi-label">Tourism Revenue</div>
+        <div class="kpi-value" id="kpi-rev" style="color:#2d6a4f">—</div>
+        <div class="kpi-sub">↑ 26.8% year-on-year</div>
+      </div>
+      <div class="kpi-card" data-icon="🛏️">
+        <div class="kpi-accent" style="background:#a29bfe"></div>
+        <div class="kpi-label">Avg Stay Duration</div>
+        <div class="kpi-value" id="kpi-stay" style="color:#6c5ce7">—</div>
+        <div class="kpi-sub">Nights per tourist</div>
+      </div>
+      <div class="kpi-card" data-icon="🏨">
+        <div class="kpi-accent" style="background:#ef233c"></div>
+        <div class="kpi-label">Hotel Occupancy</div>
+        <div class="kpi-value" id="kpi-occ" style="color:#ef233c">—</div>
+        <div class="kpi-sub">Annual average rate</div>
+      </div>
+    </div>
+
+    <div class="chart-row col-wide">
+      <div class="chart-card">
+        <div class="card-header">
+          <div class="card-title">Yearly Tourist Footfall (2015–2023)</div>
+          <div class="card-sub">Domestic vs Foreign visitor split — impact of COVID-19 visible in 2020</div>
+        </div>
+        <canvas id="yearly-chart" height="110"></canvas>
+      </div>
+      <div class="chart-card">
+        <div class="card-header">
+          <div class="card-title">Tourism Revenue Trend</div>
+          <div class="card-sub">Annual revenue in ₹ Crore — strong post-pandemic recovery</div>
+        </div>
+        <canvas id="revenue-chart" height="110"></canvas>
+      </div>
+    </div>
+
+    <!-- Insight strip -->
+    <div class="insight-grid" style="margin-top:0">
+      <div class="insight-card" style="border-color:#0077b6">
+        <div style="font-size:22px;margin-bottom:8px">🌊</div>
+        <div style="font-size:14px;font-weight:700;margin-bottom:5px">Beach Tourism Dominates</div>
+        <div style="font-size:13px;color:var(--text-dim)">42% of all tourists visit Goa primarily for beach and leisure, with Calangute recording 2.1M visits annually.</div>
+      </div>
+      <div class="insight-card" style="border-color:#f7b731">
+        <div style="font-size:22px;margin-bottom:8px">📈</div>
+        <div style="font-size:14px;font-weight:700;margin-bottom:5px">Post-COVID Surge</div>
+        <div style="font-size:13px;color:var(--text-dim)">2023 revenue of ₹14,200 Cr surpasses 2019's ₹10,400 Cr — a 36.5% increase over pre-pandemic peak.</div>
+      </div>
+      <div class="insight-card" style="border-color:#2d6a4f">
+        <div style="font-size:22px;margin-bottom:8px">🌍</div>
+        <div style="font-size:14px;font-weight:700;margin-bottom:5px">UK Leads Foreign Arrivals</div>
+        <div style="font-size:13px;color:var(--text-dim)">The United Kingdom accounts for 23.8% of all foreign tourists, followed by Russia (16.9%) and Germany (13.8%).</div>
+      </div>
+      <div class="insight-card" style="border-color:#ef233c">
+        <div style="font-size:22px;margin-bottom:8px">🏨</div>
+        <div style="font-size:14px;font-weight:700;margin-bottom:5px">December is Peak Month</div>
+        <div style="font-size:13px;color:var(--text-dim)">December records 94% hotel occupancy and the highest footfall at 1.18M tourists in a single month.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── MONTHLY PANEL ── -->
+  <div id="panel-monthly" class="panel">
+    <div class="chart-row single">
+      <div class="chart-card">
+        <div class="card-header">
+          <div class="card-title">Monthly Tourist Footfall (2023)</div>
+          <div class="card-sub">November–February is peak season · June–August is monsoon off-season</div>
+        </div>
+        <canvas id="monthly-chart" height="100"></canvas>
+      </div>
+    </div>
+    <div class="chart-row single">
+      <div class="chart-card">
+        <div class="card-header">
+          <div class="card-title">Hotel Occupancy & Foreign Arrivals by Month</div>
+          <div class="card-sub">Dual-axis — occupancy % (left) vs foreign tourist count (right)</div>
+        </div>
+        <canvas id="occupancy-chart" height="100"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── DEMOGRAPHICS PANEL ── -->
+  <div id="panel-demographics" class="panel">
+    <div class="chart-row col2">
+      <div class="chart-card">
+        <div class="card-header">
+          <div class="card-title">Top Domestic Source States</div>
+          <div class="card-sub">Maharashtra leads with 28.4% of all domestic visitors</div>
+        </div>
+        <canvas id="states-chart" height="200"></canvas>
+      </div>
+      <div class="chart-card">
+        <div class="card-header">
+          <div class="card-title">Foreign Tourist Nationalities</div>
+          <div class="card-sub">Top 7 countries contributing to Goa's international footfall</div>
+        </div>
+        <canvas id="foreign-chart" height="200"></canvas>
+      </div>
+    </div>
+    <div class="chart-row col2">
+      <div class="chart-card">
+        <div class="card-header">
+          <div class="card-title">Tourist Profile</div>
+          <div class="card-sub">Visitor composition — couples, families, solo, groups</div>
+        </div>
+        <canvas id="profile-chart" height="200"></canvas>
+      </div>
+      <div class="chart-card">
+        <div class="card-header">
+          <div class="card-title">Purpose of Visit</div>
+          <div class="card-sub">Why tourists choose Goa — leisure dominates at 42%</div>
+        </div>
+        <canvas id="purpose-chart" height="200"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── DESTINATIONS PANEL ── -->
+  <div id="panel-destinations" class="panel">
+
+    <div class="chart-row col-wide2">
+      <div class="chart-card">
+        <div class="card-header">
+          <div class="card-title">Revenue by Segment</div>
+          <div class="card-sub">Accommodation (36.6%) is the largest revenue contributor</div>
+        </div>
+        <canvas id="segment-chart" height="200"></canvas>
+      </div>
+      <div class="chart-card">
+        <div class="card-header">
+          <div class="card-title">Hotel Category Performance</div>
+          <div class="card-sub">Occupancy, room count, and average rate by star category</div>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Properties</th>
+                <th>Rooms</th>
+                <th>Avg Rate/Night</th>
+                <th>Occupancy</th>
+              </tr>
+            </thead>
+            <tbody id="hotel-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Destination Cards -->
+    <div class="chart-card">
+      <div class="card-header" style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px">
+        <div>
+          <div class="card-title">Top Tourist Destinations</div>
+          <div class="card-sub">Visitor counts and ratings for major Goa attractions</div>
+        </div>
+        <div class="filter-bar" style="margin:0">
+          <button class="filter-btn active" data-type="all">All</button>
+          <button class="filter-btn" data-type="Beach">🏖️ Beaches</button>
+          <button class="filter-btn" data-type="Heritage">🏛️ Heritage</button>
+          <button class="filter-btn" data-type="Nature">🌿 Nature</button>
+          <button class="filter-btn" data-type="Entertainment">🎰 Entertainment</button>
+        </div>
+      </div>
+      <div class="dest-grid" id="dest-cards"></div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  Built with <strong>Chart.js</strong> + Vanilla JS &nbsp;·&nbsp;
+  Data: <strong>GTDC</strong>, Ministry of Tourism (GoI), Goa Statistical Handbook &nbsp;·&nbsp;
+  Portfolio project by <strong>Rudresh</strong> · PCCE Goa
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="data/goa_data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
